@@ -1,0 +1,127 @@
+# hello-smk37 on the simulated SMK-37 (tests/run.sh): every control does what CONTROLS.md says
+wait 1800
+expect master -120
+expect_smk master 1029
+shot boot.png
+# keys: velocity, the last one pressed plays, a release silences
+smkkey 12 down 100
+wait 100
+expect note 60
+expect vel 100
+smkkey 16 down 60
+wait 100
+expect note 64
+expect vel 60
+smkkey 16 up
+wait 100
+expect note -1
+smkkey 12 up
+wait 100
+# the octave
+smkbtn OCT+ tap
+wait 100
+expect octave 1
+smkkey 0 tap 90
+wait 50
+smkbtn OCT- tap
+wait 100
+expect octave 0
+# K1 MASTER: slow turns 0.5 dB each, clamped at 0 dB, down to off
+knob K1 4 200
+wait 100
+expect master -100
+knob K1 40 200
+wait 100
+expect master 0
+knob K1 -2 200
+wait 100
+expect master -10
+knob K1 -200 2
+wait 100
+expect master -999
+expect_smk master 0
+knob K1 1 200
+wait 100
+expect master -600
+knob K1 -1 200
+knob K1 1 200
+knob K1 100 2
+wait 100
+expect master 0
+knob K1 -24 200
+wait 100
+expect master -120
+# K2 in bank A: the wave; K3: a counter; KNOB BANK: bank B, its own counters
+knob K2 1
+wait 100
+expect wave 1
+knob K3 5
+wait 100
+expect turns2 5
+smkbtn KNOB_BANK tap
+wait 100
+expect kbank 1
+expect turns2 0
+knob K3 -3
+wait 100
+expect turns2 -3
+smkbtn KNOB_BANK tap
+wait 100
+expect turns2 5
+# faders: bank A, then B; back in A a fader picks its value up only when it reaches it
+fader 0 100
+fader 1 30
+wait 100
+expect fv0 100
+expect fv1 30
+smkbtn FADER_BANK tap
+wait 100
+expect fbank 1
+fader 0 10
+wait 100
+expect fv0 0
+fader 0 0
+fader 0 10
+wait 100
+expect fv0 10
+smkbtn FADER_BANK tap
+wait 100
+expect fv0 100
+fader 0 40
+wait 100
+expect fv0 100
+fader 0 99
+wait 100
+expect fv0 99
+# pads: velocity; SCALE + pad latches
+pad 0 tap 77
+wait 100
+expect padvel0 77
+smkbtn SCALE press
+pad 3 tap 50
+smkbtn SCALE release
+wait 100
+expect latched 8
+# wheels
+bend 6000
+mod 80
+smkkey 14 down 110
+pad 5 down 90
+knob K4 3
+wait 1600
+shot screen.png
+smkkey 14 up
+pad 5 up
+bend 0
+mod 0
+wait 100
+expect note -1
+# REC saves; the settings come back after a reboot
+expect dirty 1
+smkbtn REC tap
+wait 100
+expect dirty 0
+reboot
+wait 1800
+expect master -120
+expect wave 1

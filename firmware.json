@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "id": "hello",
+  "name": "hello-smk37",
+  "author": "Anil Oner",
+  "license": "MPL-2.0",
+  "tagline": "a starting point for SMK-37 Pro firmware",
+  "description": "The smallest firmware for the M-VAVE SMK-37 Pro that reads every control: 37 keys with velocity, 16 pads with velocity and colour, 8 knobs with K1 as MASTER in dB, 4 faders in two banks with soft takeover, both wheels and all 18 buttons, shown live on the screen. The keys play a simple voice and go out over USB MIDI. Made to be copied.",
+  "tags": ["utility"],
+  "install": "https://github.com/anilalperoner/hello-smk37#install",
+  "site": "https://github.com/anilalperoner/hello-smk37",
+  "source": "https://github.com/anilalperoner/hello-smk37",
+  "screenshot": "docs/img/screen.png",
+  "hardware": {
+    "models": ["SMK-37 Pro"],
+    "flash": ["EB6014", "856014", "B36014"],
+    "features": ["usb-audio-in", "usb-audio-out", "screen-reader"]
+  },
+  "credits": "Built on fm1-base by Charles Vestal and felucca-bsp by Leo Kuroshita (MPL-2.0); the SMK-37 board layer after the fm1-to-smk37 kit by genkigenki."
+}

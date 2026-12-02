@@ -1,0 +1,43 @@
+name: Tried it on a keyboard
+description: You installed hello-smk37 on an SMK-37 (it worked or it did not)
+labels: [device-test]
+body:
+  - type: dropdown
+    id: model
+    attributes:
+      label: Keyboard
+      options: [SMK-37 Pro, SMK-37 Elite, MKE-P37, Starrykey 37 Play]
+    validations:
+      required: true
+  - type: input
+    id: from
+    attributes:
+      label: What it ran before
+      description: "python3 fm1_install.py --info before installing (e.g. SMK-37 Pro_016)"
+    validations:
+      required: true
+  - type: checkboxes
+    id: works
+    attributes:
+      label: What worked
+      options:
+        - label: install, --info shows SMK-37 Pro_901
+        - label: keys and velocity
+        - label: pads, velocity and colours
+        - label: K1 MASTER and K2-K8
+        - label: faders and soft takeover
+        - label: wheels
+        - label: all 18 buttons and their lights
+        - label: REC saves, settings come back after power off
+        - label: back to V016 with the same installer
+  - type: textarea
+    id: what
+    attributes:
+      label: What did not work
+      description: What you did, what happened; the installer's output; a photo of the screen helps
+      render: text
+  - type: input
+    id: os
+    attributes:
+      label: Computer
+      placeholder: Ubuntu 24.04 / macOS 15 / Windows 11

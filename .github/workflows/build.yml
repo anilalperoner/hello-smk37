@@ -1,0 +1,49 @@
+# Builds hello-smk37 from source and runs its tests on every push; the package is kept as an artifact.
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain and SDK files (cached)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.jieli
+            ~/fw-AC79_AIoT_SDK
+          key: jieli-ac79-v1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Python packages the build uses
+        run: pip install pillow==13.0.0 numpy==2.5.3 jsonschema==4.26.0
+
+      - name: Bootstrap
+        run: sh scripts/bootstrap.sh
+
+      - name: Tests (build, controls in the simulator, flash and loader)
+        run: sh tests/run.sh
+
+      - name: SHA-256
+        run: sha256sum app/build/hello-smk37-*.fwsc | tee SHA256.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hello-smk37
+          path: |
+            app/build/hello-smk37-*.fwsc
+            SHA256.txt
+            build/sim/*.png

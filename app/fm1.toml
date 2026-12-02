@@ -1,0 +1,19 @@
+# hello-smk37's build settings (fm1-base tools/build.py). Built for the SMK-37 only: BOARD=smk37 (./build.sh)
+# Make it your own: change name, usb_*, tagline, repo, author, description, install, site (and APP_NAME in app.h).
+name = "hello"                 # the build's files: hello-smk37-X.Y.fwsc
+id_prefix = "FM-1_78"          # (the FM-1 identity, unused; the SMK build takes "SMK-37 Pro_9..")
+usb_manufacturer = "hello-smk37"
+usb_product = "HELLO SMK-37"
+o2 = []                        # separate units compiled at -O2 (put your DSP here)
+ble = false                    # no Bluetooth MIDI: more RAM for your app
+words = "words.tsv"
+tagline = "a starting point for SMK-37 Pro firmware"
+repo = "https://github.com/anilalperoner/hello-smk37"
+licence = "MPL-2.0"
+credits = "Built on fm1-base by Charles Vestal and felucca-bsp by Leo Kuroshita (MPL-2.0); the SMK-37 board layer after the fm1-to-smk37 kit by genkigenki."
+author = "Anil Oner"
+description = "The smallest firmware for the M-VAVE SMK-37 Pro that reads every control: 37 keys with velocity, 16 pads with velocity and colour, 8 knobs with K1 as MASTER in dB, 4 faders in two banks with soft takeover, both wheels and all 18 buttons, shown live on the screen. The keys play a simple voice and go out over USB MIDI. Made to be copied."
+tags = ["utility"]
+install = "https://github.com/anilalperoner/hello-smk37#install"
+site = "https://github.com/anilalperoner/hello-smk37"
+screenshot = "docs/img/screen.png"

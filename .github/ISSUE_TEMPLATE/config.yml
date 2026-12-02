@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: The controls
+    url: https://github.com/anilalperoner/hello-smk37/blob/main/CONTROLS.md
+    about: What every key, knob, fader, pad and button does
+  - name: The porting guide
+    url: https://github.com/anilalperoner/smk37-porting-guide
+    about: The board layer, the flash rules, testing and releasing
